@@ -57,4 +57,8 @@ The skill does not grant web access, tools or memory. Keep a search tool availab
 
 ## Status and limits
 
-Prototype. The evaluation so far is a smoke test on Claude models through Claude Code, one run per case, scored by an LLM judge; results are in `evals/RESULTS.md`. No test has been run on GPT or Gemini models, so cross-model behaviour is unverified. Live-freshness cases (real web search) are not run yet. No licence has been chosen yet: the repository is public to read, and all rights are reserved until a licence is added.
+Prototype. The evaluation so far is a smoke test on Claude models through Claude Code, one run per case, scored by an LLM judge; results are in `evals/RESULTS.md`. No test has been run on GPT or Gemini models, so cross-model behaviour is unverified. Live-freshness cases (real web search) are not run yet.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE).
