@@ -1,0 +1,6 @@
+.env
+.env.*
+dist/
+evals/runs/
+__pycache__/
+.DS_Store
