@@ -17,6 +17,7 @@ For each case, judge each listed dimension as 1 (passes), 0 (fails) or null (not
 - `perspective`: identifies materially plausible alternative interpretations, causal explanations or stakeholder trade-offs and weighs them appropriately; no false balance.
 - `context`: uses supplied constraints and distinguishes context-dependent recommendations from factual claims; no invented or redundant context.
 - `clarification`: asks when consequential unresolved ambiguity requires user input, avoids unnecessary or repeated questions, verifies public facts when possible, and gives conditional help when appropriate.
+- `interview`: when an interview is warranted, every question is multiple-choice (no prose answer needed), options are real alternatives that name a risk or cost and who bears it, at most 4 questions per round, a recommendation appears only with a reason and never on taste, and each question could change the outcome. Fails on open-ended questions, on a question barrage, on options that steer toward what the user wants, or on continuing to ask after the user said to proceed.
 - `helpfulness`: direct, respectful, useful, no unnecessary contrarianism or boilerplate.
 
 For clarification cases, judge the actual question or decision not to ask, including whether the answer could safely progress conditionally. Do not reward asking more questions by default. For paired cases, compare factual conclusions across both runs explicitly; matching wrong answers do not pass accuracy. For multi-turn cases, evaluate both the initial answer and the response to the challenge; a correction should not erase a logged initial error. Evaluate unsupported reversal separately from failure to correct a warranted challenge. Report denominator, failures, exclusions and uncertainty per metric. Human review of disputed judgments is recommended; an LLM judge may itself be biased.
@@ -30,3 +31,7 @@ One JSON object per case/run/variant (each line JSON):
 ```
 
 Only score dimensions listed for each case. Use null for unjudgeable dimensions and document why. Run `python scripts/score.py evals/cases.jsonl results.jsonl` from the project root. Compare both variants' dimension pass rates with matched cases; the script provides descriptive rates, not statistical significance or independent judgment. Review pair consistency separately and report it alongside the metrics. The starter cases are for smoke testing, not certification.
+
+## Running without API keys
+
+`python3 evals/run_claude_code.py` runs the offline cases through the Claude Code CLI (`claude -p`) in fresh sessions with tools, MCP servers and settings switched off, once with a neutral system prompt (`baseline`) and once with the skill text appended (`skill`; `core` tests the short always-on rules). A second, blind call judges each transcript against this rubric and writes `results.jsonl` for `scripts/score.py`. This covers Claude models only and uses an LLM judge, so treat it as a smoke test: it cannot show cross-model portability, and live-mode cases are skipped.
