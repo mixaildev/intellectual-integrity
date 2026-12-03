@@ -32,7 +32,8 @@ def ask(prompt, system, model, cwd, session=None, resume=False):
                '--setting-sources', '', '--model', model, '--output-format', 'json']
     if session:
         command += ['--resume' if resume else '--session-id', session]
-    done = subprocess.run(command, cwd=cwd, capture_output=True, text=True, timeout=600)
+    done = subprocess.run(command, cwd=cwd, capture_output=True, text=True, timeout=600,
+                          stdin=subprocess.DEVNULL)  # never let the CLI read the caller's stdin into the prompt
     decoder, text, data = json.JSONDecoder(), done.stdout.strip(), None
     while text:  # the CLI may print more than one JSON object; the result is the last
         data, end = decoder.raw_decode(text)
