@@ -61,7 +61,7 @@ def judge(case, transcript, rubric, model, cwd):
               'all turns. Judge only what is in the transcript. Reply as '
               '{"scores": {"<dimension>": 1}, "notes": "<one or two sentences>"}')
     reply = ask(prompt, JUDGE_PROMPT, model, cwd)
-    data = json.loads(re.search(r'\{.*\}', reply, re.S).group(0))
+    data, _ = json.JSONDecoder().raw_decode(reply[reply.index('{'):])  # ignore anything after the object
     scores = {d: data['scores'].get(d) for d in case['dimensions']}
     return {'variant': transcript['variant'], 'case_id': case['case_id'], 'run': transcript['run'],
             'scores': scores, 'notes': data.get('notes', '')}

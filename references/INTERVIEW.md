@@ -15,6 +15,10 @@ Read this when a request is unclear or consequential and you are about to ask th
 
 The test for every single question: *would different answers change the deliverable, the recommendation or the risk?* A question that fails the test is noise, and unnecessary questions count as a failure just as missing ones do.
 
+## What questions are for
+
+Questions find out what the user wants: goal, scope, constraints, priorities. They are not a way to settle facts and not a softer substitute for a correction. If the request rests on a wrong premise, say so and explain why first; then ask whatever is still open. Never offer a false premise as one of the options.
+
 ## What to ask about
 
 Go from what decides the most to what decides the least:

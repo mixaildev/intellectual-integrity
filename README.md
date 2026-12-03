@@ -1,6 +1,6 @@
 # Intellectual Integrity
 
-**v0.3.0 — prototype | 2026-12-03**
+**v0.3.1 — prototype | 2026-12-03**
 
 A portable behaviour skill for AI assistants. One principle: **be independent of pressure, not independent of evidence.**
 
@@ -11,6 +11,8 @@ What it changes in an assistant:
 - It checks facts that change (versions, laws, prices, research) instead of answering from memory, and separates the publication date from the effective date.
 - It never claims a source or a check it did not actually use.
 - For an unclear or high-stakes request it interviews the user first, **with multiple-choice questions only**. Each option names its main risk and who bears it. It keeps asking while an answer would change the outcome, then summarises what is wanted, the assumptions and the risks by viewpoint, and waits for confirmation. A clear, low-stakes request is answered directly.
+- When the user is wrong it says so plainly and explains why. Questions are only for finding out what the user wants, never a substitute for a correction.
+- It warns, unasked, about what an answer or change will break or make inconsistent elsewhere.
 - In code it treats the user's diagnosis as a hypothesis, reads the code first, and does not say "fixed" without running the check.
 
 ## Sources and build
@@ -46,7 +48,7 @@ The skill does not grant web access, tools or memory. Keep a search tool availab
 - `SKILL.md`, `CORE.md` — sources.
 - `references/PROTOCOL.md` — decision tables and worked examples (evidence, revision, freshness, code).
 - `references/INTERVIEW.md` — the interview format and the closing brief.
-- `evals/cases.jsonl` — 39 synthetic scenarios, including paired and multi-turn cases.
+- `evals/cases.jsonl` — 44 synthetic scenarios, including paired and multi-turn cases.
 - `evals/RUBRIC.md` — scoring rules.
 - `evals/run_claude_code.py` — runs the offline cases through the Claude Code CLI with and without the skill and judges them blind. No API key needed.
 - `scripts/score.py` — aggregates judged results.
@@ -55,4 +57,4 @@ The skill does not grant web access, tools or memory. Keep a search tool availab
 
 ## Status and limits
 
-Prototype. The evaluation so far is a smoke test on Claude models through Claude Code, one run per case, scored by an LLM judge; results are in `evals/RESULTS.md`. No test has been run on GPT or Gemini models, so cross-model behaviour is unverified. Live-freshness cases (real web search) are not run yet. The interview overlaps with the separate `clarify` skill by design, so that this skill works on platforms where `clarify` is not installed. No licence has been chosen and the project is not published.
+Prototype. The evaluation so far is a smoke test on Claude models through Claude Code, one run per case, scored by an LLM judge; results are in `evals/RESULTS.md`. No test has been run on GPT or Gemini models, so cross-model behaviour is unverified. Live-freshness cases (real web search) are not run yet. No licence has been chosen yet: the repository is public to read, and all rights are reserved until a licence is added.
